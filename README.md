@@ -172,7 +172,6 @@ RTK-Server/
 │       └── Quests/         # Quest scripts
 ├── database/               # Database migrations
 ├── client/                 # Game client
-├── notes.md               # Detailed refactoring documentation
 └── GITUPDATES.md           # Changelog
 ```
 
@@ -223,7 +222,6 @@ make clean      # Clean build artifacts
 
 | Document | Description |
 |----------|-------------|
-| [notes.md](notes.md) | Detailed refactoring progress and technical notes |
 | [GITUPDATES.md](GITUPDATES.md) | Complete changelog with code examples |
 | [doc/PROTOCOL.md](rtk/doc/PROTOCOL.md) | Packet protocol specification |
 | [doc/LUA_API.md](rtk/doc/LUA_API.md) | Lua scripting API reference |
