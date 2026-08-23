@@ -142,3 +142,5 @@ luac.out
 
 # Database backups
 /database/history/*.sql
+NOTES.md
+.notes/
