@@ -1,4 +1,8 @@
 ping = {
+	cast = function(player)
+		player:talk(2, "Ping: " .. player.ping .. "ms")
+	end,
+	
 	while_cast = function(player)
 		player:talk(2, "Ping: " .. player.ping .. "ms")
 	end,

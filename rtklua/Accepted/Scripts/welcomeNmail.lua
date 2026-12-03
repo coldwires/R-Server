@@ -100,6 +100,6 @@ welcomeNmail = {
 		mail2 = mail2 .. "Thanks for reading and we hope you enjoy your time spent with us on RetroTK!\n"
 
 		player:sendMail(player.name, "Controls and Hotkeys", mail2 .. "")
-		player:sendMail(player.name, "Welcome to RetroTK!", mail .. "")
+		--player:sendMail(player.name, "Welcome to RetroTK!", mail .. "")
 	end
 }

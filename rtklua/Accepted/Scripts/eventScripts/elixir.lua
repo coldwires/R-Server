@@ -2,6 +2,17 @@ elixirTeams = {}
 elixirMaps = {3042, 3035, 3036, 3037, 3038, 3039, 3014}
 
 elixir = {
+	monty_say = function(type, what)
+		local monty = core:getObjectsInMap(core.gameRegistry["elixirMap"], BL_NPC)
+		if #monty ~= nil then
+			for z = 1, #monty do
+				if monty[z].id == 268 then
+					monty[z]:talk(type, "Monty: " .. what)
+				end
+			end
+		end
+	end,
+	
 	init = function(eventid)
 		core.gameRegistry["minigameEventId"] = eventid
 		broadcast(
@@ -149,6 +160,7 @@ elixir = {
 					return
 				end
 
+				
 				broadcast(
 					-1,
 					minigames.eventNameLookUp(core.gameRegistry["minigameEventId"]) .. " doors closed."
@@ -295,6 +307,7 @@ elixir = {
 					elixirMaps,
 					"[Host Monty]: Round " .. round .. " is starting in 30 seconds."
 				)
+				elixir.monty_say(1,"Round " .. round .. " is starting in 30 seconds.")
 				core.gameRegistry["elixirState"] = 10
 				core.gameRegistry["elixirStart"] = os.time()
 			end
@@ -307,6 +320,7 @@ elixir = {
 					elixirMaps,
 					"[Host Monty]: Round " .. round .. " is starting in 15 seconds."
 				)
+				elixir.monty_say(1,"Round " .. round .. " is starting in 15 seconds.")
 				core.gameRegistry["elixirState"] = 11
 				core.gameRegistry["elixirStart"] = os.time()
 			end
@@ -319,6 +333,7 @@ elixir = {
 					elixirMaps,
 					"[Host Monty]: Round " .. round .. " is starting in 5 seconds. Get ready!"
 				)
+				elixir.monty_say(1,"Round " .. round .. " is starting in 5 seconds. Get ready!")
 
 				elixir.setGameDoors("close")
 				elixir.loadArrows()
@@ -331,6 +346,7 @@ elixir = {
 			if (os.time() > core.gameRegistry["elixirStart"] + 5) then
 				elixir.setSidelinesBarricade()
 				broadcast2(elixirMaps, "[Host Monty]: Fight!")
+				elixir.monty_say(1,"Fight!")
 				core.gameRegistry["elixirState"] = 13
 				elixir.removeBarricade()
 				elixir.setSidelinesBarricade()
@@ -558,8 +574,9 @@ elixir = {
 						"elixir_arrows"
 					] - 1
 					player:sendMinitext("Arrows remaining: " .. player.registry["elixir_arrows"])
+					player:talk(0, "" .. player.registry["elixir_arrows"])
 
-					for i = 1, 12 do
+					for i = 1, 17 do
 						pc = getTargetFacing(player, BL_PC, 0, i)
 						npc = getTargetFacing(player, BL_NPC, 0, i)
 						if side == 0 then
@@ -813,7 +830,7 @@ elixir = {
 					{"Yes", "No"},
 					{}
 				)
-				if confirm == 1 then
+				if confirm == "Yes" then
 					--abandon
 					clone.wipe(player)
 					player.registry["elixirTeam"] = 0
@@ -875,6 +892,10 @@ elixir = {
 				-- blue team
 				if player:hasItem("red_elixir", 1) ~= true then
 					player:addItem("red_elixir", 1)
+					player:playSound(29)
+					player:sendAnimation(16)
+					player:sendAction(14, 60)
+
 				else
 					player:talkSelf(0, "You already have the Red elixir")
 				end
@@ -886,8 +907,13 @@ elixir = {
 				-- red team
 				if player:hasItem("blue_elixir", 1) ~= true then
 					player:addItem("blue_elixir", 1)
+					player:playSound(29)
+					player:sendAnimation(16)
+					player:sendAction(14, 60)
+					
 				else
 					player:talkSelf(0, "You already have the Blue elixir")
+					
 				end
 				return
 			end

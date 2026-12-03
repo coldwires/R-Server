@@ -1,3 +1,7 @@
+function Player.addGMSpells()
+	player:learnSpell(player,{"blade_crawl"})
+end
+
 function Player.addHealthExtend(player, amount, sleep, deduction, ac, ds, print)
 	local healer
 	local ded = 0

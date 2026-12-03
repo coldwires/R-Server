@@ -13,6 +13,9 @@ god_tools = {
 
 		local a = {}
 
+		table.insert(a, "Approach")
+		table.insert(a, "Summon")
+		
 		table.insert(a, "Kill")
 		table.insert(a, "Spawn tool")
 		table.insert(a, "Place Spawn Scrolls")
@@ -25,7 +28,7 @@ god_tools = {
 		table.insert(a, "Get GM Spells")
 		table.insert(a, "Database Items")
 		table.insert(a, "Bot Check")
-		table.insert(a, "Approach")
+		
 		table.insert(a, "Change a character's Username&Pass")
 		table.insert(a, "Approve Clan Creation on Player")
 
@@ -394,6 +397,7 @@ god_tools = {
 					player:popUp("User not found")
 				end
 			end
+
 		elseif menu == "Summon" then
 			sum = player:menuString(
 				"What do you want to summon?",

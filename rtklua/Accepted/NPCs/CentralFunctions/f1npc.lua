@@ -13,6 +13,8 @@ F1Npc = {
 
 		local string = "Hello " .. player.name .. "! How can I help you today?"
 
+		table.insert(opts, "Elixir Commands")
+
 		if player.gmLevel >= 99 then
 			table.insert(opts, "GM Menu")
 			string = string .. "\n\nMap ID: " .. player.m .. " X: " .. player.x .. " Y: " .. player.y
@@ -24,11 +26,11 @@ F1Npc = {
 		table.insert(opts, "Minigame Stats")
 		table.insert(opts, "Spells")
 		table.insert(opts, "Toggles")
-		table.insert(opts, "My character webpage")
+		--table.insert(opts, "My character webpage")
 		table.insert(opts, "Character Stats")
 		table.insert(opts, "Faerie Light")
 		table.insert(opts, "AFK Message")
-		table.insert(opts, "Kan account information")
+		--table.insert(opts, "Kan account information")
 
 		if PoemNpc.checkPlayerSelectionList(player) == true then
 			table.insert(opts, "Warp to Poem Selection Room")
@@ -220,6 +222,8 @@ F1Npc = {
 			if menuChoice == "Learnable/Divine Secret" then
 				player:currentFutureSpells(npc)
 			end
+		elseif choice == "Elixir Commands" then
+			elixir_host.command_list(player, npc)
 		elseif choice == "Toggles" then
 			local s = "buffer"
 			while s ~= "nothing" do

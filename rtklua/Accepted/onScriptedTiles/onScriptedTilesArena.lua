@@ -77,17 +77,17 @@ onScriptedTilesArena = async(function(player)
 				)
 				return
 			end
-			if player.level < 6 then
-				player:warp(player.m, player.x, player.y + 5)
-				player:sendMinitext("You need to be at least level 6 in order to play.")
-				return
-			end
+			--if player.level < 6 then
+			--	player:warp(player.m, player.x, player.y + 5)
+			--	player:sendMinitext("You need to be at least level 6 in order to play.")
+			--	return
+			--end
 
-			if player.money < 500 then
-				player:warp(player.m, player.x, player.y + 5)
-				player:sendMinitext("You need 500 gold to participate in Elixir.")
-				return
-			end
+			--if player.money < 500 then
+			--	player:warp(player.m, player.x, player.y + 5)
+			--	player:sendMinitext("You need 500 gold to participate in Elixir.")
+			--	return
+			--end
 
 			player:flushDuration(1)
 			player.state = 0

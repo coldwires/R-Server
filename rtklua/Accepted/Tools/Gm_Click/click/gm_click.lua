@@ -55,6 +55,8 @@ gm_click = {
 
 		-- 10
 
+		table.insert(opts, "Give/Take Gold")
+
 		menu = player:menuString(dialog, opts)
 
 		if menu ~= nil then
@@ -98,9 +100,45 @@ gm_click = {
 				gm_click.rewards(player, target, npc)
 				return
 			end
+			if menu == "Give/Take Gold" then
+				gm_click.givetakegold(player, target, npc)
+				return
+			end
 		end
 	end),
+	givetakegold = function(player, target, npc)
+		local types = ""
+		local name = "<b>Give/Take Gold\n\n"
+		player.dialogType = 0
 
+		local opts = {
+			"Give Gold",
+			"Take Gold"
+		}
+		menu = player:menuSeq(
+			name .. "What will you do?",
+			opts,
+			{}
+		)
+		
+		local amount = player:inputNumberCheck(player:input("How much gold?"))
+		
+		if menu == 1 then
+			types = "gave"
+			target:addGold(amount)
+			target:sendAction(10, 90)
+		end
+		if menu == 2 then
+			types = "took"
+			target:removeGold(amount)
+			target:sendAction(12, 90)
+		end
+
+		local text = "You " .. types .. " " .. amount .. " gold " .. target.name
+		
+		player:sendMinitext(text)
+
+	end,
 	totem_subpath_grade = function(player, target, npc)
 		local change, choice = 0, 0
 		local opts = {}
@@ -1301,8 +1339,8 @@ gm_click = {
 			{
 				"Character's look",
 				"Disguised look",
-				"Mounted look",
-				"Gfx toggle (On/Off)",
+				"Mounted look (not implemented/will crash server)",
+				"Gfx toggle",
 				"<< Back"
 			}
 		)
@@ -1333,8 +1371,9 @@ gm_click = {
 		elseif menu == "Mounted look" then
 			player:dialogSeq({"Not implemented yet"}, 1)
 			gm_click.look(player, target, npc)
-		elseif menu == "Gfx toogle (On/Off)" then
-			gfx.option(player, target, npc)
+		elseif menu == "Gfx toggle" then
+			gfx_switch.cast(player)
+			--gfx.option(player, target, npc)
 		elseif menu == "<< Back" then
 			player:freeAsync()
 			gm_click.menu(player, target, npc)
